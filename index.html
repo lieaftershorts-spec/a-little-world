@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -400,112 +399,123 @@ h2 {
     color: #a65f8b;
 }
 
-/* Bouquet */
+/* Illustrated florist-style bouquet */
 
 .bouquet {
+    width: min(86vw, 360px);
+    height: auto;
+    aspect-ratio: 430 / 430;
+    margin: 12px auto 24px;
     position: relative;
-    width: min(95%, 380px);
-    height: 390px;
-    margin: 30px auto;
-    animation: bouquetAppear 2s ease;
+    animation: bouquetAppear 1.2s ease both;
+}
+
+.bouquet-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 12px 18px #08051255);
+}
+
+.bouquet-art .stem {
+    fill: none;
+    stroke: #527b55;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.bouquet-art .leaf {
+    fill: #729568;
+    stroke: #456b4b;
+    stroke-width: 1.5;
+}
+
+.bouquet-art .leaf-vein {
+    fill: none;
+    stroke: #b5c58a;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+.bouquet-art .daisy-petal {
+    fill: #ff9fbd;
+    stroke: #d96f99;
+    stroke-width: 1.5;
+}
+
+.bouquet-art .daisy-center {
+    fill: #ffd77e;
+    stroke: #d99c4b;
+    stroke-width: 2;
+}
+
+.bouquet-art .rose-outer {
+    fill: #d7193f;
+    stroke: #8f102b;
+    stroke-width: 1.8;
+}
+
+.bouquet-art .rose-mid {
+    fill: #ed3657;
+    stroke: #a91435;
+    stroke-width: 1.7;
+}
+
+.bouquet-art .rose-inner {
+    fill: #ff8295;
+    stroke: #bd2343;
+    stroke-width: 1.6;
+}
+
+.bouquet-art .tulip {
+    fill: #d95a9a;
+    stroke: #a83e79;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.bouquet-art .tulip-light {
+    fill: #f18abc;
+    opacity: .8;
+}
+
+.bouquet-art .wrap-back {
+    fill: #f7c6d9;
+    stroke: #d68eaf;
+    stroke-width: 2;
+}
+
+.bouquet-art .wrap-front {
+    fill: url(#paperShade);
+    stroke: #d68eaf;
+    stroke-width: 2;
+}
+
+.bouquet-art .wrap-fold {
+    fill: #ffe9f1;
+    opacity: .95;
+}
+
+.bouquet-art .ribbon {
+    fill: #c94f78;
+    stroke: #9f365d;
+    stroke-width: 2;
+}
+
+.bouquet-art .ribbon-light {
+    fill: #ef8eaa;
 }
 
 @keyframes bouquetAppear {
-    from { opacity: 0; transform: scale(.4); }
-    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: translateY(18px) scale(.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Flower stems */
-.bouquet::before {
-    content: "";
-    position: absolute;
-    bottom: 35px;
-    left: 50%;
-    width: 190px;
-    height: 230px;
-    transform: translateX(-50%);
-    background: repeating-linear-gradient(
-        105deg,
-        transparent 0px,
-        transparent 18px,
-        #668c62 19px,
-        #668c62 22px,
-        transparent 23px,
-        transparent 30px
-    );
-    clip-path: polygon(15% 0, 85% 0, 60% 100%, 40% 100%);
-    z-index: 0;
+@media (max-width: 420px) {
+    .bouquet { width: min(88vw, 350px); }
 }
 
-.flower {
-    position: absolute;
-    font-size: clamp(2.1rem, 7vw, 3.2rem);
-    filter: drop-shadow(0 3px 5px #e8a8c8);
-    z-index: 2;
-    animation: flowerSway 3s infinite ease-in-out alternate;
-}
-
-.flower:nth-child(1)  { left: 15%; top: 30%; }
-.flower:nth-child(2)  { left: 35%; top: 15%; }
-.flower:nth-child(3)  { left: 55%; top: 25%; }
-.flower:nth-child(4)  { left: 72%; top: 35%; }
-.flower:nth-child(5)  { left: 5%;  top: 48%; }
-.flower:nth-child(6)  { left: 25%; top: 42%; }
-.flower:nth-child(7)  { left: 45%; top: 43%; }
-.flower:nth-child(8)  { left: 65%; top: 50%; }
-.flower:nth-child(9)  { left: 82%; top: 52%; }
-.flower:nth-child(10) { left: 18%; top: 62%; }
-.flower:nth-child(11) { left: 38%; top: 60%; }
-.flower:nth-child(12) { left: 58%; top: 65%; }
-.flower:nth-child(13) { left: 75%; top: 68%; }
-.flower:nth-child(14) { left: 30%; top: 5%; }
-.flower:nth-child(15) { left: 48%; top: 8%; }
-.flower:nth-child(16) { left: 5%;  top: 28%; }
-.flower:nth-child(17) { left: 82%; top: 25%; }
-.flower:nth-child(18) { left: 12%; top: 75%; }
-.flower:nth-child(19) { left: 30%; top: 78%; }
-.flower:nth-child(20) { left: 50%; top: 78%; }
-.flower:nth-child(21) { left: 68%; top: 78%; }
-.flower:nth-child(22) { left: 85%; top: 75%; }
-.flower:nth-child(23) { left: 40%; top: 30%; }
-.flower:nth-child(24) { left: 60%; top: 12%; }
-
-@keyframes flowerSway {
-    from { transform: rotate(-5deg) translateY(0); }
-    to { transform: rotate(5deg) translateY(-5px); }
-}
-
-/* Bouquet wrapping */
-.bouquet-wrap {
-    position: absolute;
-    bottom: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 220px;
-    height: 155px;
-    background: linear-gradient(135deg, #f7c9df, #c77da9);
-    clip-path: polygon(5% 0, 95% 0, 62% 100%, 38% 100%);
-    z-index: 3;
-}
-
-.bouquet-wrap::before {
-    content: "";
-    position: absolute;
-    top: 12px;
-    left: 0;
-    width: 100%;
-    height: 13px;
-    background: #fff0f7;
-}
-
-.bouquet-wrap::after {
-    content: "🎀";
-    position: absolute;
-    top: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 2.5rem;
-}
 /* Final page */
 
 .final-message {
@@ -701,33 +711,133 @@ h2 {
     <h2>A Garden of Flowers</h2>
     <p class="subtitle">A little garden, gathered with love.</p>
 
-   <div class="bouquet">
-    <span class="flower">🌹</span>
-    <span class="flower">🌷</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌹</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌷</span>
-    <span class="flower">🌹</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌷</span>
-    <span class="flower">🌹</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌷</span>
-    <span class="flower">🌹</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌷</span>
-    <span class="flower">🌹</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌷</span>
-    <span class="flower">🌹</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌷</span>
-    <span class="flower">🌹</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌷</span>
-    <div class="bouquet-wrap"></div>
-</div>
+    <div class="bouquet" role="img" aria-label="A hand-drawn bouquet of red roses with green leaves, wrapped in blush pink paper">
+      <svg class="bouquet-art" viewBox="0 0 430 470" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <style>
+          .stem { fill: none; stroke: #527b55; stroke-width: 5; stroke-linecap: round; }
+          .leaf { fill: #729568; stroke: #456b4b; stroke-width: 1.5; }
+          .leaf-vein { fill: none; stroke: #b5c58a; stroke-width: 1.5; stroke-linecap: round; }
+          .daisy-petal { fill: #ff9fbd; stroke: #d96f99; stroke-width: 1.5; }
+          .daisy-center { fill: #ffd77e; stroke: #d99c4b; stroke-width: 2; }
+          .rose-outer { fill: #d7193f; stroke: #8f102b; stroke-width: 1.8; }
+          .rose-mid { fill: #ed3657; stroke: #a91435; stroke-width: 1.7; }
+          .rose-inner { fill: #ff8295; stroke: #bd2343; stroke-width: 1.6; }
+          .tulip { fill: #d95a9a; stroke: #a83e79; stroke-width: 2; stroke-linejoin: round; }
+          .tulip-light { fill: #f18abc; opacity: .8; }
+          .wrap-back { fill: #f7c6d9; stroke: #d68eaf; stroke-width: 2; }
+          .wrap-front { fill: url(#paperShade); stroke: #d68eaf; stroke-width: 2; }
+          .wrap-fold { fill: #ffe9f1; opacity: .95; }
+          .ribbon { fill: #c94f78; stroke: #9f365d; stroke-width: 2; }
+          .ribbon-light { fill: #ef8eaa; }
+        </style>
+
+        <defs>
+          <linearGradient id="paperShade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffe2ec"/>
+            <stop offset=".55" stop-color="#f4b8d0"/>
+            <stop offset="1" stop-color="#d987ad"/>
+          </linearGradient>
+
+          <g id="daisy">
+            <ellipse class="daisy-petal" cx="0" cy="-17" rx="8" ry="14"/>
+            <ellipse class="daisy-petal" cx="12" cy="-12" rx="8" ry="14" transform="rotate(45 12 -12)"/>
+            <ellipse class="daisy-petal" cx="17" cy="0" rx="8" ry="14" transform="rotate(90 17 0)"/>
+            <ellipse class="daisy-petal" cx="12" cy="12" rx="8" ry="14" transform="rotate(135 12 12)"/>
+            <ellipse class="daisy-petal" cx="0" cy="17" rx="8" ry="14"/>
+            <ellipse class="daisy-petal" cx="-12" cy="12" rx="8" ry="14" transform="rotate(45 -12 12)"/>
+            <ellipse class="daisy-petal" cx="-17" cy="0" rx="8" ry="14" transform="rotate(90 -17 0)"/>
+            <ellipse class="daisy-petal" cx="-12" cy="-12" rx="8" ry="14" transform="rotate(135 -12 -12)"/>
+            <circle class="daisy-center" r="10"/>
+            <circle cx="-3" cy="-2" r="1.5" fill="#fff0b5"/>
+            <circle cx="4" cy="3" r="1.5" fill="#fff0b5"/>
+          </g>
+
+          <g id="rose">
+            <path class="rose-outer" d="M0 23 C-7 28 -18 22 -20 13 C-31 7 -27 -7 -18 -11 C-17 -23 -3 -28 5 -20 C16 -27 29 -17 25 -5 C34 5 25 19 14 19 C10 27 4 27 0 23Z"/>
+            <path class="rose-mid" d="M-17 2 C-23 -8 -12 -19 -3 -13 C2 -23 17 -18 15 -7 C27 -2 21 12 10 12 C5 23 -9 19 -9 9 C-19 11 -23 4 -17 2Z"/>
+            <path class="rose-inner" d="M-8 -2 C-13 -11 -1 -17 5 -10 C14 -13 19 -2 11 4 C13 13 1 17 -4 9 C-13 10 -15 1 -8 -2Z"/>
+            <path d="M-5 -5 C2 -12 11 -5 7 1 C5 7 -3 8 -5 2 C-7 -2 -2 -6 2 -3 C5 -1 3 3 0 3" fill="none" stroke="#9d1230" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M-15 -8 Q-10 -18 -3 -15 M11 -14 Q20 -10 19 -3" fill="none" stroke="#ff9aaa" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+          </g>
+
+          <g id="tulip">
+            <path class="tulip" d="M-19 10 C-23 -3 -20 -19 -12 -24 L-5 -9 C-5 -24 2 -31 7 -23 L9 -8 C15 -23 23 -19 23 -5 C23 7 13 18 1 19 C-9 19 -16 16 -19 10Z"/>
+            <path class="tulip-light" d="M-12 7 C-13 -4 -9 -13 -5 -17 C-4 -5 -2 7 1 14 C-6 15 -10 12 -12 7Z"/>
+          </g>
+        </defs>
+
+        <!-- Stems and leaves -->
+        <g>
+          <path class="stem" d="M205 330 Q176 250 118 145 M210 330 Q190 235 175 105 M215 330 Q210 230 218 80 M220 330 Q245 230 270 112 M225 330 Q275 250 315 150 M205 330 Q150 265 92 205 M225 330 Q285 270 340 210 M215 330 Q220 245 220 165"/>
+
+          <path class="leaf" d="M144 240 Q92 218 82 177 Q128 185 144 240Z"/>
+          <path class="leaf-vein" d="M92 184 Q118 207 140 234"/>
+
+          <path class="leaf" d="M165 215 Q118 190 119 151 Q158 164 165 215Z"/>
+          <path class="leaf-vein" d="M125 160 Q148 183 162 207"/>
+
+          <path class="leaf" d="M185 250 Q138 238 126 204 Q168 207 185 250Z"/>
+          <path class="leaf-vein" d="M135 210 Q160 225 180 245"/>
+
+          <path class="leaf" d="M248 226 Q290 190 322 203 Q294 238 248 226Z"/>
+          <path class="leaf-vein" d="M313 208 Q282 217 254 223"/>
+
+          <path class="leaf" d="M260 190 Q272 147 310 135 Q307 176 260 190Z"/>
+          <path class="leaf-vein" d="M304 143 Q282 164 265 185"/>
+
+          <path class="leaf" d="M225 245 Q245 202 281 196 Q269 235 225 245Z"/>
+          <path class="leaf-vein" d="M274 203 Q250 225 231 240"/>
+
+          <path class="leaf" d="M190 280 Q145 268 139 239 Q178 243 190 280Z"/>
+          <path class="leaf-vein" d="M147 245 Q168 260 186 275"/>
+
+          <path class="leaf" d="M238 280 Q279 250 310 267 Q282 294 238 280Z"/>
+          <path class="leaf-vein" d="M302 270 Q272 276 244 279"/>
+
+          <path class="leaf" d="M205 205 Q180 170 193 140 Q220 166 205 205Z"/>
+          <path class="leaf-vein" d="M197 148 Q202 175 204 199"/>
+        </g>
+
+        <!-- Packed mix of roses, daisies and tulips -->
+        <g>
+          <use href="#daisy" transform="translate(137 151) scale(.83)"/>
+          <use href="#rose" transform="translate(181 119) scale(.9)"/>
+          <use href="#tulip" transform="translate(225 105) scale(.88)"/>
+          <use href="#rose" transform="translate(270 125) scale(.9)"/>
+          <use href="#daisy" transform="translate(309 158) scale(.78)"/>
+          <use href="#rose" transform="translate(108 198) scale(.86)"/>
+          <use href="#tulip" transform="translate(153 197) scale(.86)"/>
+          <use href="#rose" transform="translate(202 181) scale(.92)"/>
+          <use href="#daisy" transform="translate(251 190) scale(.8)"/>
+          <use href="#rose" transform="translate(298 201) scale(.88)"/>
+          <use href="#tulip" transform="translate(133 246) scale(.82)"/>
+          <use href="#rose" transform="translate(178 244) scale(.9)"/>
+          <use href="#rose" transform="translate(226 247) scale(.9)"/>
+          <use href="#tulip" transform="translate(274 245) scale(.82)"/>
+          <use href="#daisy" transform="translate(202 145) scale(.62)"/>
+          <use href="#daisy" transform="translate(178 220) scale(.58)"/>
+          <use href="#rose" transform="translate(250 151) scale(.62)"/>
+        </g>
+
+        <!-- Narrower wrapping with a longer pointed tail -->
+        <path class="wrap-back" d="M99 276 Q215 298 331 276 C309 315 278 341 238 357 Q226 362 224 380 L246 450 Q215 463 184 450 L206 380 Q204 362 192 357 C152 341 121 315 99 276Z"/>
+
+        <path class="wrap-front" d="M94 270 Q215 294 336 270 C312 318 278 347 235 364 Q225 368 225 382 L243 447 Q215 458 187 447 L205 382 Q205 368 195 364 C152 347 118 318 94 270Z"/>
+
+        <path class="wrap-fold" d="M94 270 Q215 294 336 270 Q326 287 317 296 Q215 315 113 296Z"/>
+
+        <path d="M187 447 Q215 458 243 447" fill="none" stroke="#fff0f5" stroke-width="3" opacity=".85"/>
+
+        <!-- Ribbon -->
+        <path class="ribbon" d="M207 356 C180 335 162 348 178 365 C190 374 201 365 215 361 C230 375 247 369 252 356 C258 339 235 337 220 356Z"/>
+
+        <path class="ribbon-light" d="M181 354 Q193 345 208 360 Q194 369 181 354Z M222 360 Q239 344 248 353 Q238 369 222 360Z"/>
+
+        <path class="ribbon" d="M207 364 L196 391 L214 380 L220 395 L225 364Z"/>
+
+        <rect x="207" y="354" width="17" height="18" rx="6" fill="#a93d65" stroke="#8d3157" stroke-width="1.5"/>
+      </svg>
+    </div>
 
     <button class="main-button" onclick="showPage(7)">A final message ♡</button>
 </section>
@@ -855,14 +965,19 @@ function createFirework() {
     setTimeout(() => firework.remove(), 1600);
 }
 
+let fireworksInterval = null;
+
 function startFireworks() {
     for (let i = 0; i < 18; i++) {
         setTimeout(createFirework, i * 250);
     }
 
-    setInterval(createFirework, 1200);
+    if (!fireworksInterval) {
+        fireworksInterval = setInterval(createFirework, 1200);
+    }
 }
 </script>
 
 </body>
 </html>
+
